@@ -4,6 +4,7 @@ import random
 import re
 import shutil
 import zipfile
+from copy import deepcopy
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -14,6 +15,7 @@ from renderer.document import Document
 from renderer.fifty_ohm_html_renderer import FiftyOhmHtmlRenderer
 from renderer.fifty_ohm_html_slide_renderer import FiftyOhmHtmlSlideRenderer
 from renderer.index import Index
+from renderer.question_html_renderer import QuestionHtmlRenderer
 
 from .config import Config
 
@@ -91,6 +93,9 @@ class Build:
             number = 404
             question = {"question": f"Frage {input} nicht gefunden"}
 
+        with QuestionHtmlRenderer() as renderer:
+            question = renderer.render_question(question)
+
         if "answer_a" in question:
             answers = [question["answer_a"], question["answer_b"], question["answer_c"], question["answer_d"]]
         else:
@@ -165,8 +170,12 @@ class Build:
 
     def __build_exam_simulator(self):
         self.config.p_build_assets.mkdir(parents=True, exist_ok=True)
+        catalog = deepcopy(self.fragenkatalog)
+        with QuestionHtmlRenderer() as renderer:
+            for question in self.__parse_katalog(catalog).values():
+                question.update(renderer.render_question(question))
         with (self.config.p_build_assets / "fragenkatalog.json").open("w", encoding="utf-8") as file:
-            json.dump(self.fragenkatalog, file, ensure_ascii=False, indent=4)
+            json.dump(catalog, file, ensure_ascii=False, indent=4)
         with (self.config.p_build_assets / "metadata.json").open("w", encoding="utf-8") as file:
             json.dump(self.question_metadata, file, ensure_ascii=False, indent=4)
         (self.config.p_build_assets / "exam-questions.json").unlink(missing_ok=True)
