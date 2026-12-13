@@ -17,6 +17,12 @@ class LatexDots(SpanToken):
     pattern = re.compile(r"(\\dots)")
 
 
+class LatexEnquote(SpanToken):
+    r"""Quoted text written as \enquote{...}."""
+
+    pattern = re.compile(r"\\enquote\{([^{}]*)\}")
+
+
 class LatexMathLiteral(SpanToken):
     """Pass $...$ through unchanged for KaTeX."""
 
