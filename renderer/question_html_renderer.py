@@ -3,12 +3,12 @@ from mistletoe.base_renderer import BaseRenderer
 from mistletoe.span_token import RawText
 from mistletoe.span_tokenizer import tokenize
 
-from .latex import LatexDots, LatexEnquote, LatexMathLiteral, LatexNonbreakingSpace, LatexUnderline
+from .latex import LatexDots, LatexEnquote, LatexMathLiteral, LatexNonbreakingSpace, LatexSection, LatexUnderline
 
 
 class QuestionHtmlRenderer(BaseRenderer):
     def __init__(self):
-        super().__init__(LatexNonbreakingSpace, LatexDots, LatexEnquote, LatexUnderline, LatexMathLiteral)
+        super().__init__(LatexNonbreakingSpace, LatexDots, LatexSection, LatexEnquote, LatexUnderline, LatexMathLiteral)
 
     def __exit__(self, *args):
         # Keep the enclosing Markdown renderer's tokens registered.
@@ -18,7 +18,8 @@ class QuestionHtmlRenderer(BaseRenderer):
 
     def render_text(self, source: str) -> str:
         tokens = tokenize(
-            source, (LatexMathLiteral, LatexNonbreakingSpace, LatexDots, LatexEnquote, LatexUnderline, RawText)
+            source,
+            (LatexMathLiteral, LatexNonbreakingSpace, LatexDots, LatexSection, LatexEnquote, LatexUnderline, RawText),
         )
         return "".join(self.render(token) for token in tokens)
 
@@ -34,6 +35,9 @@ class QuestionHtmlRenderer(BaseRenderer):
 
     def render_latex_dots(self, token):
         return "&hellip;"
+
+    def render_latex_section(self, token):
+        return "§"
 
     def render_latex_enquote(self, token):
         return f"„{self.render_inner(token)}“"

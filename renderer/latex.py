@@ -17,6 +17,12 @@ class LatexDots(SpanToken):
     pattern = re.compile(r"(\\dots)")
 
 
+class LatexSection(SpanToken):
+    r"""A paragraph sign (§) written as \S."""
+
+    pattern = re.compile(r"(\\S)")
+
+
 class LatexEnquote(SpanToken):
     r"""Quoted text written as \enquote{...}."""
 

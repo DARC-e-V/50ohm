@@ -12,6 +12,7 @@ from renderer.question_html_renderer import QuestionHtmlRenderer
         (r"\enquote{Text}", "„Text“"),
         (r"\enquote{Text~\dots} und \enquote{mehr}", "„Text&#160;&hellip;“ und „mehr“"),
         (r"\underline{nicht}", "<u>nicht</u>"),
+        (r"\S", "§"),
     ],
 )
 def test_question_latex_text(source, expected):
