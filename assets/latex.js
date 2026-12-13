@@ -63,6 +63,14 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
+    function skipUnitOptions(context) {
+        context.consumeSpaces();
+        if (context.future().text === "[") {
+            context.popToken();
+            context.consumeArg(["]"]);
+        }
+    }
+
     var macros = {
         ",": (context) => context.future()?.text === " " ? "{\\char`,}" : "\\char`,",
         "\\num": (context) => {
@@ -71,6 +79,7 @@ document.addEventListener("DOMContentLoaded", function() {
             return formatThousands(raw);
         },
         "\\qty": (context) => {
+            skipUnitOptions(context);
             const [numTok, unitTok] = context.consumeArgs(2);
             const rawNum = numTok.reverse().map(t => t.text).join("");
             const unit = unitTok.reverse().map(t => t.text).join("");
@@ -94,7 +103,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 return aFmt + "\\,\\text{--}\\," + bFmt + "\\,\\mathrm{" + unit + "}";
             }
         },
-        "\\unit": "{\\mathrm{#1}}",
+        "\\unit": (context) => {
+            skipUnitOptions(context);
+            const [unitTok] = context.consumeArgs(1);
+            const unit = unitTok.reverse().map(t => t.text).join("");
+            return "{\\mathrm{" + unit + "}}";
+        },
         "\\squared": "{^{2}}",
         "\\cubed": "{^{3}}",
         "\\per": "/",
@@ -151,6 +165,7 @@ document.addEventListener("DOMContentLoaded", function() {
         "\\liter": "\\text{l}",
         "\\oszidiv": "\\text{div}",
         "\\sps": "\\text{sps}",
+        "\\pps": "\\text{pps}",
     };
 
     window.renderFiftyOhmMath = function(root) {
