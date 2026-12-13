@@ -63,12 +63,21 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    function skipUnitOptions(context) {
+    function readUnitOptions(context) {
         context.consumeSpaces();
         if (context.future().text === "[") {
             context.popToken();
-            context.consumeArg(["]"]);
+            return context.consumeArg(["]"]).tokens.reverse().map(t => t.text).join("");
         }
+        return "";
+    }
+
+    function readRangePhrase(context) {
+        const options = readUnitOptions(context);
+        const equals = options.indexOf("=");
+        return options.slice(0, equals).trim() === "range-phrase"
+            ? options.slice(equals + 1).trim()
+            : "\\,\\text{--}\\,";
     }
 
     var macros = {
@@ -78,8 +87,15 @@ document.addEventListener("DOMContentLoaded", function() {
             const raw = arg.reverse().map(t => t.text).join("");
             return formatThousands(raw);
         },
+        "\\numrange": (context) => {
+            const rangePhrase = readRangePhrase(context);
+            const [aTok, bTok] = context.consumeArgs(2);
+            const aRaw = aTok.reverse().map(t => t.text).join("");
+            const bRaw = bTok.reverse().map(t => t.text).join("");
+            return formatThousands(aRaw) + rangePhrase + formatThousands(bRaw);
+        },
         "\\qty": (context) => {
-            skipUnitOptions(context);
+            readUnitOptions(context);
             const [numTok, unitTok] = context.consumeArgs(2);
             const rawNum = numTok.reverse().map(t => t.text).join("");
             const unit = unitTok.reverse().map(t => t.text).join("");
@@ -91,6 +107,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         },
         "\\qtyrange": (context) => {
+            const rangePhrase = readRangePhrase(context);
             const [aTok, bTok, unitTok] = context.consumeArgs(3);
             const aRaw = aTok.reverse().map(t => t.text).join("");
             const bRaw = bTok.reverse().map(t => t.text).join("");
@@ -98,13 +115,13 @@ document.addEventListener("DOMContentLoaded", function() {
             const aFmt = formatThousands(aRaw);
             const bFmt = formatThousands(bRaw);
             if (unit.startsWith("\\degree")) {
-                return aFmt + "\\text{--}\\," + bFmt + "\\mathrm{" + unit + "}";
+                return aFmt + rangePhrase + bFmt + "\\mathrm{" + unit + "}";
             } else {
-                return aFmt + "\\,\\text{--}\\," + bFmt + "\\,\\mathrm{" + unit + "}";
+                return aFmt + rangePhrase + bFmt + "\\,\\mathrm{" + unit + "}";
             }
         },
         "\\unit": (context) => {
-            skipUnitOptions(context);
+            readUnitOptions(context);
             const [unitTok] = context.consumeArgs(1);
             const unit = unitTok.reverse().map(t => t.text).join("");
             return "{\\mathrm{" + unit + "}}";
