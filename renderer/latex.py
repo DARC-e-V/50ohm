@@ -23,6 +23,12 @@ class LatexEnquote(SpanToken):
     pattern = re.compile(r"\\enquote\{([^{}]*)\}")
 
 
+class LatexUnderline(SpanToken):
+    r"""Underlined text written as \underline{...}."""
+
+    pattern = re.compile(r"\\underline\{([^{}]*)\}")
+
+
 class LatexMathLiteral(SpanToken):
     """Pass $...$ through unchanged for KaTeX."""
 
