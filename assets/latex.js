@@ -109,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const unit = unitTok.reverse().map(t => t.text).join("");
             return "{\\mathrm{" + unit + "}}";
         },
+        "\\symup": "\\text{#1}",
         "\\squared": "{^{2}}",
         "\\cubed": "{^{3}}",
         "\\per": "/",
