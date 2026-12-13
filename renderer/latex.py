@@ -11,6 +11,12 @@ class LatexNonbreakingSpace(SpanToken):
     pattern = re.compile(r"(~)")
 
 
+class LatexDots(SpanToken):
+    r"""An ellipsis written as \dots."""
+
+    pattern = re.compile(r"(\\dots)")
+
+
 class LatexMathLiteral(SpanToken):
     """Pass $...$ through unchanged for KaTeX."""
 
