@@ -294,6 +294,7 @@ ul.fiftyohm-navbar {
     background: #00ADEF;
     display: flex;
     position: fixed;
+    z-index: 1000;
     top: 10ex;
     right: 0px;
     flex-direction: column;
@@ -475,49 +476,51 @@ td.right {
   display: contents;
 }
 
-.fiftyohm-feature-grid-column:first-child > :nth-child(1) {
-  grid-column: 1;
-  grid-row: 1;
-}
+@media (min-width: 992px) {
+  .fiftyohm-feature-grid-column:first-child > :nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
 
-.fiftyohm-feature-grid-column:first-child > :nth-child(2) {
-  grid-column: 1;
-  grid-row: 2;
-}
+  .fiftyohm-feature-grid-column:first-child > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
 
-.fiftyohm-feature-grid-column:first-child > :nth-child(3) {
-  grid-column: 1;
-  grid-row: 3;
-}
+  .fiftyohm-feature-grid-column:first-child > :nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
 
-.fiftyohm-feature-grid-column:first-child > :nth-child(4) {
-  grid-column: 1;
-  grid-row: 4;
-}
+  .fiftyohm-feature-grid-column:first-child > :nth-child(4) {
+    grid-column: 1;
+    grid-row: 4;
+  }
 
-.fiftyohm-feature-grid-column:last-child > :nth-child(1) {
-  grid-column: 2;
-  grid-row: 1;
-}
+  .fiftyohm-feature-grid-column:last-child > :nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+  }
 
-.fiftyohm-feature-grid-column:last-child > :nth-child(2) {
-  grid-column: 2;
-  grid-row: 2;
-}
+  .fiftyohm-feature-grid-column:last-child > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 2;
+  }
 
-.fiftyohm-feature-grid-column:last-child > :nth-child(3) {
-  grid-column: 2;
-  grid-row: 3;
-}
+  .fiftyohm-feature-grid-column:last-child > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 3;
+  }
 
-.fiftyohm-feature-grid-column:last-child > :nth-child(4) {
-  grid-column: 2;
-  grid-row: 4;
+  .fiftyohm-feature-grid-column:last-child > :nth-child(4) {
+    grid-column: 2;
+    grid-row: 4;
+  }
 }
 
 @media (max-width: 991.98px) {
   .fiftyohm-feature-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .fiftyohm-feature-grid-column > * {
