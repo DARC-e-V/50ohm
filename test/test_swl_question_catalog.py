@@ -33,7 +33,7 @@ def write_catalog(path, number):
 def prepare_content(tmp_path, include_swl):
     questions_path = tmp_path / "contents" / "questions"
     questions_path.mkdir(parents=True)
-    write_catalog(questions_path / "fragenkatalog3b.json", "NA101")
+    write_catalog(questions_path / "fragenkatalog4.json", "NA101")
     (questions_path / "metadata3b.json").write_text(
         json.dumps(
             {
