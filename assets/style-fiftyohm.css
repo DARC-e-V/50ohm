@@ -294,6 +294,7 @@ ul.fiftyohm-navbar {
     background: #00ADEF;
     display: flex;
     position: fixed;
+    z-index: 1000;
     top: 10ex;
     right: 0px;
     flex-direction: column;
