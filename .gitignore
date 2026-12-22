@@ -167,3 +167,7 @@ test/acceptanceTestSlides.html
 .envrc
 config/config.json
 tmp/
+
+# Local French documentation drafts; repository documentation is maintained in English.
+doc/**/*.fr.md
+docs/**/*.fr.md
